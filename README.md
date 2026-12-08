@@ -1,6 +1,6 @@
 # Orbit · Delivery overview
 
-A lightweight DevOps dashboard with a Flask demo backend and a static version that can be published on GitHub Pages. The dashboard uses sample activity and metrics so it works as a static site without a running backend.
+A practical DevOps launchpad for this GitHub Actions learning project. It explains the Flask app, CI workflow, Docker checks, and Pages deployment, with quick links, copyable local commands, and a rule-based project guide chatbot. The same interface is served by Flask locally and published as a static site on GitHub Pages.
 
 ## GitHub Pages
 The `Publish dashboard to GitHub Pages` workflow publishes `docs/` whenever it changes on `main` (or when started manually).
