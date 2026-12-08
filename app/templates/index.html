@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Actions Learning</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f4f6fb; --card:#fff; --text:#172033; --line:#dde2ee; --accent:#4f46e5; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1422; --card:#192033; --text:#e8ecf6; --line:#2c3550; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  header { background:var(--accent); color:#fff; padding:2.5rem 1rem; text-align:center; }
+  main { max-width:760px; margin:auto; padding:1.5rem 1rem; display:grid; gap:1rem; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1.25rem; }
+  h1, h2 { margin:0 0 .6rem; }
+  input, button { font:inherit; padding:.55rem .8rem; border-radius:8px; border:1px solid var(--line); }
+  input { width:8rem; }
+  button { background:var(--accent); color:#fff; border:0; cursor:pointer; }
+  .row { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
+  .flow span { padding:.5rem .8rem; border:1px solid var(--line); border-radius:8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>GitHub Actions Learning</h1>
+  <p>A Flask app, packaged with Docker and tested by a pipeline</p>
+</header>
+<main>
+  <section>
+    <h2>App status</h2>
+    <p id="status" aria-live="polite">Checking…</p>
+    <button id="check">Check again</button>
+  </section>
+  <section>
+    <h2>Add two numbers</h2>
+    <form id="calc" class="row">
+      <input id="a" type="number" step="any" required aria-label="First number">
+      <span>+</span>
+      <input id="b" type="number" step="any" required aria-label="Second number">
+      <button>Calculate</button>
+      <strong id="result" aria-live="polite"></strong>
+    </form>
+  </section>
+  <section>
+    <h2>Pipeline steps</h2>
+    <div class="row flow">
+      <span>Push code</span>→<span>Run tests</span>→<span>Build image</span>→<span>Smoke test</span>
+    </div>
+  </section>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  async function check() {
+    $("status").textContent = "Checking…";
+    try {
+      const res = await fetch("/health");
+      $("status").textContent = res.ok ? "🟢 Running" : "🔴 Error " + res.status;
+    } catch { $("status").textContent = "🔴 Not reachable"; }
+  }
+  $("check").onclick = check;
+  $("calc").onsubmit = async e => {
+    e.preventDefault();
+    try {
+      const res = await fetch("/api/add?" + new URLSearchParams({ a: $("a").value, b: $("b").value }));
+      const data = await res.json();
+      $("result").textContent = res.ok ? "= " + data.result : data.error;
+    } catch { $("result").textContent = "Request failed"; }
+  };
+  check();
+</script>
+</body>
+</html>
