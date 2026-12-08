@@ -1,6 +1,17 @@
-# project
+# Orbit · Delivery overview
 
-A small Flask app for learning GitHub Actions.
+A lightweight DevOps dashboard with a Flask demo backend and a static version that can be published on GitHub Pages. The dashboard uses sample activity and metrics so it works as a static site without a running backend.
+
+## GitHub Pages
+The `Publish dashboard to GitHub Pages` workflow publishes `docs/` whenever it changes on `main` (or when started manually).
+
+1. Push the project to GitHub on the `main` branch.
+2. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
+3. Open the **Actions** tab and wait for **Publish dashboard to GitHub Pages** to finish. The workflow summary and `github-pages` environment show the site URL.
+
+The published URL will look like `https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/`.
+
+The dashboard is an interactive visual prototype. Its run button and navigation provide local UI feedback; connecting these controls to live GitHub Actions data requires a backend or GitHub API integration.
 
 ## Run locally
     pip install -r requirements-dev.txt
